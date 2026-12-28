@@ -10,5 +10,18 @@
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = false)]
 public sealed class QuickRabbitEventAttribute : Attribute
 {
+    /// <summary>
+    /// 事件唯一 ID
+    /// </summary>
     public string EventId {  get; set; }
+
+    /// <summary>
+    /// 事件版本（支持灰度测试 作用：v1 -> v2 版本处理有变动 流量缓步迁移时）
+    /// </summary>
+    public string Version { get; set; } = "v1";
+
+    public QuickRabbitEventAttribute(string eventId)
+    {
+        EventId = eventId;
+    }
 }

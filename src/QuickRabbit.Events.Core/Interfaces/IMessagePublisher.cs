@@ -14,5 +14,6 @@ public interface IMessagePublisher : IDisposable
     Task PublishAsync<TMessage>(
         TMessage message,
         PublishConfig config,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default
+    );
 }
